@@ -1,0 +1,84 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://common.schemas.verida.io/social/chat/message/v0.1.0/schema.json",
+    "title": "Chat Message",
+    "titlePlural": "Chat Message",
+    "description": "Single message within a chat group",
+    "type": "object",
+    "appearance": {
+        "style": {
+            "color": "#FD4F64",
+            "icon": "./icon.svg"
+        }
+    },
+    "database": {
+        "name": "social_chat_message",
+        "indexes": {
+            "source": ["sourceApplication", "sourceId"],
+            "chatGroupId": ["chatGroupId"],
+            "sentAt": [
+                "sentAt"
+            ]
+        }
+    },
+    "layouts": {
+        "create": [
+            "name"
+        ],
+        "view": [
+            "name",
+            "type",
+            "senderId",
+            "sourceApplication",
+            "sourceId",
+            "sentAt"
+        ]
+    },
+    "allOf": [
+        {"$ref": "https://core.schemas.verida.io/base/v0.1.0/schema.json"},
+        {
+            "properties": {
+                "groupId": {
+                    "title": "Chat Group ID",
+                    "type": "string"
+                },
+                "groupName": {
+                    "title": "Chat Group Name",
+                    "type": "string"
+                },
+                "type": {
+                    "title": "Type",
+                    "description": "Type of message (send, receive)",
+                    "type": "string",
+                    "enum": ["send", "receive"]
+                },
+                "messageText": {
+                    "title": "Message (Text)",
+                    "type": "string"
+                },
+                "messageHTML": {
+                    "title": "Message (HTML)",
+                    "type": "string"
+                },
+                "fromId": {
+                    "title": "From ID",
+                    "type": "string"
+                },
+                "fromHandle": {
+                    "title": "From Handle",
+                    "type": "string"
+                },
+                "fromName": {
+                    "title": "From Name",
+                    "type": "string"
+                },
+                "sentAt": {
+                    "title": "Sent at",
+                    "type": "string",
+                    "format": "date-time"
+                }
+            },
+            "required": ["name", "groupId", "type", "messageText", "fromId", "sentAt"]
+        }
+    ]
+  }
